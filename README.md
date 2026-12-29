@@ -1,75 +1,75 @@
 # Snapchat Username Checker
 
-Fork/amélioration de [stoyo19/snapchat-checker](https://github.com/stoyo19/snapchat-checker).
+Fork/adaptation of [stoyo19/snapchat-checker](https://github.com/stoyo19/snapchat-checker).
 
-Vérifie si un pseudonyme Snapchat est déjà pris ou s'il n'a aucun profil public.
+Checks whether a Snapchat username is already taken or has no public profile.
 
-## Prérequis
+## Prerequisites
 - Python 3
 - `pip`
 
-## Utilisation — Linux / macOS
+## Usage — Linux / macOS
 
 ```bash
 mkdir snapchat-checker
 cd snapchat-checker
 git clone https://github.com/mundane-0/snapchat-checker.git
 
-# Créer l'environnement virtuel et installer les dépendances
+# Create the virtual environment and install dependencies
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r checker/requirements.txt
 
-# Créer ou éditer le fichier de listes (1 pseudonyme par ligne)
+# Create or edit the username list file (one username per line)
 nano downloads/usernames.txt
 
-# Lancer (télécharge des proxies publics, 50 threads) :
+# Launch (downloads public proxies, 50 threads):
 ./run.sh
 
-# Ou manuellement :
+# Or manually:
 .venv/bin/python checker/main.py --download-proxies -t 50 --show-invalid
 ```
 
-## Utilisation — Windows
+## Usage — Windows
 
 ```cmd
 mkdir snapchat-checker
 cd snapchat-checker
 git clone https://github.com/mundane-0/snapchat-checker.git
 
-# Créer l'environnement virtuel et installer les dépendances
+# Create the virtual environment and install dependencies
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r checker/requirements.txt
 
-REM Créer ou éditer le fichier de listes (1 pseudonyme par ligne)
+REM Create or edit the username list file (one username per line)
 notepad downloads\usernames.txt
 
-# Lancer :
+# Launch:
 start.bat
 
-# Ou manuellement :
+# Or manually:
 .venv\Scripts\python checker/main.py --download-proxies -t 50 --show-invalid
 ```
 
-Les fichiers `.bat` sont réservés à Windows. Sur Linux/macOS, utilisez `run.sh` ou lancez `checker/main.py` directement.
+The `.bat` files are Windows-only. On Linux/macOS, use `run.sh` or run `checker/main.py` directly.
 
-## Choisir les listes à vérifier
-Lancez le checker sans l'option `-f` : il scanne votre dossier `Downloads` (ou `Téléchargements`), liste tous les fichiers `.txt` trouvés et vous demande d'en choisir un par son indice (ex. `0`, `1`, ou `all`).
+## Choosing which lists to check
+Run the checker without the `-f` option: it scans your `Downloads` folder, lists all `.txt` files found, and asks you to pick one by index (e.g. `0`, `1`, or `all`).
 
-## Options principales
-- `-f/--file` : fichier ou dossier de listes (par défaut : scanne `~/Downloads`)
-- `-o/--output` : fichier de sortie (par défaut `data/output/no_profile.txt`)
-- `-t/--threads` : nombre de threads (par défaut 20)
-- `--timeout` : timeout en secondes (par défaut 12)
-- `--delay` : délai en secondes entre chaque vérification (par défaut 0)
-- `--download-proxies` : télécharge/rafraîchit `downloads/proxy.txt`
-- `--proxy-file` : fichier de proxies (par défaut `downloads/proxy.txt`)
-- `--no-proxies` : désactive les proxies
-- `--show-taken / --show-invalid / --show-errors` : affiche les catégories détaillées
-- `--limit N` : ne vérifie que les N premiers pseudonymes
+## Main options
+- `-f/--file` : username list file or folder (default: scans `~/Downloads`)
+- `-o/--output` : output file (default `data/output/no_profile.txt`)
+- `-t/--threads` : number of threads (default 20)
+- `--timeout` : timeout in seconds (default 12)
+- `--delay` : delay in seconds between checks (default 0)
+- `--download-proxies` : download/refresh `downloads/proxy.txt`
+- `--proxy-file` : proxy file (default `downloads/proxy.txt`)
+- `--no-proxies` : disable proxies
+- `--show-taken / --show-invalid / --show-errors` : show detailed categories
+- `--limit N` : only check the first N usernames
 
-## Résultat
-Les pseudonymes sans profil public sont écrits dans `data/output/no_profile.txt`.
+## Result
+Usernames with no public profile are written to `data/output/no_profile.txt`.
 
-> Note : Snapchat rate-limit fortement les connexions depuis une IP unique. En cas d'erreurs (403), réduisez les threads (`-t 1`) et ajoutez un délai (`--delay 1`), ou utilisez des proxies. `NO PROFILE` signifie simplement qu'aucun profil public n'a été trouvé. Vérifiez toujours dans l'application avant de conclure.
+> Note: Snapchat heavily rate-limits connections from a single IP. In case of errors (403), reduce threads (`-t 1`) and add a delay (`--delay 1`), or use proxies. `NO PROFILE` simply means no public profile was found. Always verify in-app before concluding.
