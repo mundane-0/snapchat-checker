@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Output / runtime
+available.txt
+proxy.txt
+downloads/
+data/output/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
