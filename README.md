@@ -33,7 +33,9 @@ nano downloads/usernames.txt
 ## Utilisation — Windows
 
 ```cmd
+mkdir snapchat-checker
 cd snapchat-checker
+git clone https://github.com/mundane-0/snapchat-checker.git
 
 # Créer l'environnement virtuel et installer les dépendances
 python -m venv .venv
