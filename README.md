@@ -11,7 +11,9 @@ Vérifie si un pseudonyme Snapchat est déjà pris ou s'il n'a aucun profil publ
 ## Utilisation — Linux / macOS
 
 ```bash
+mkdir snapchat-checker
 cd snapchat-checker
+git clone https://github.com/mundane-0/snapchat-checker.git
 
 # Créer l'environnement virtuel et installer les dépendances
 python3 -m venv .venv
